@@ -5,15 +5,13 @@ from vector import retriever
 model = OllamaLLM(model="llama3.2")
 
 template = """
-You are an expert in answering questions about a pizza restaurant
+You are an exeprt in answering questions about a pizza restaurant
 
 Here are some relevant reviews: {reviews}
 
 Here is the question to answer: {question}
 """
 prompt = ChatPromptTemplate.from_template(template)
-
-# Create the chain from Prompt to model 
 chain = prompt | model
 
 while True:
